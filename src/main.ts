@@ -5,12 +5,15 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Allow requests from the React frontend
-  app.enableCors({
-    origin: ['http://localhost:3000', 'https://*.vercel.app', 'https://*.netlify.app'],
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type'],
-  });
+ app.enableCors({
+  // Add your specific Netlify URL here
+  origin: [
+    'http://localhost:3000', 
+    'https://stupendous-rabanadas-0f79e6.netlify.app' // Your actual site
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type'],
+});
 
   // Auto-validate all incoming request bodies using class-validator decorators
   app.useGlobalPipes(
